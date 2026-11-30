@@ -229,6 +229,7 @@
   },
   {
     "id": "r_024",
+    "website": "https://www.franniesgoodieshopmk.com/",
     "name": "Frannie's Goodie Shop",
     "category": "specialty",
     "cluster": "chappaqua_downtown",
@@ -279,6 +280,7 @@
   },
   {
     "id": "r_030",
+    "website": "https://www.whisperingpinesofchappaqua.com",
     "name": "Whispering Pines Florist",
     "category": "specialty",
     "cluster": "chappaqua_downtown",
@@ -303,6 +305,7 @@
   },
   {
     "id": "r_033",
+    "website": "https://www.chappaquapandh.com",
     "name": "Chappaqua Paint and Hardware",
     "category": "home",
     "cluster": "chappaqua_downtown",
@@ -558,6 +561,7 @@
   },
   {
     "id": "r_064",
+    "website": "https://mathnasium.com/chappaqua",
     "name": "Mathnasium Learning Center",
     "category": "education",
     "cluster": "chappaqua_downtown",
@@ -582,6 +586,7 @@
   },
   {
     "id": "r_067",
+    "website": "https://mentorssteakhouse.com",
     "name": "Mentors Mediterranean Steakhouse",
     "category": "food",
     "cluster": "quaker_hill_center",
@@ -713,6 +718,7 @@
   },
   {
     "id": "r_083",
+    "website": "https://www.compass.com/agents/natalia-wixom/",
     "name": "Compass Real Estate",
     "category": "service",
     "cluster": "chappaqua_crossing",
@@ -781,6 +787,7 @@
   },
   {
     "id": "r_091",
+    "website": "https://www.rockysdeli.net",
     "name": "Rocky's Deli",
     "category": "food",
     "cluster": "millwood",
@@ -789,6 +796,7 @@
   },
   {
     "id": "r_092",
+    "website": "https://www.spaccarellisbyzuppa.com",
     "name": "Spaccarelli By Zuppa",
     "category": "food",
     "cluster": "millwood",
