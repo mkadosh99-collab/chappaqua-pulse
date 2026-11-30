@@ -2,7 +2,10 @@ import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import { timingSafeEqual } from "crypto";
 import { storage } from "./storage";
-import { scrapeAllEvents } from "./scraper";
+import { checkScheduledRefresh, communityResponse, trainsResponse, refreshCommunity } from "./community-data";
+import { db } from "./db";
+import { sourceSnapshots } from "@shared/schema";
+import { eq } from "drizzle-orm";
 import { getChappaquaRestaurants, getRestaurantSpecials } from "./restaurant-data";
 import { startOfWeek, endOfWeek, parseISO } from "date-fns";
 import {
@@ -12,6 +15,7 @@ import {
   type DirectoryBusiness,
 } from "@shared/schema";
 import retailersData from "@shared/retailers.json";
+import { isPublicCommunityEvent } from "./event-visibility";
 
 function isAdminConfigured(): boolean {
   return typeof process.env.ADMIN_PASSWORD === "string" && process.env.ADMIN_PASSWORD.length > 0;
@@ -39,35 +43,10 @@ function requireAdmin(req: Request, res: Response, next: NextFunction) {
 
 let isInitialized = false;
 let initializationPromise: Promise<void> | null = null;
-let scheduledRefreshInterval: NodeJS.Timeout | null = null;
 
-const REFRESH_INTERVAL_MS = 60 * 60 * 1000; // 1 hour
-
-async function refreshData() {
-  try {
-    console.log(`[${new Date().toISOString()}] Scheduled refresh starting...`);
-    
-    const events = await scrapeAllEvents();
-    await storage.clearEvents();
-    await storage.createManyEvents(events);
-    console.log(`[${new Date().toISOString()}] Refreshed ${events.length} events`);
-    
-    storage.setLastUpdated(new Date());
-  } catch (error) {
-    console.error(`[${new Date().toISOString()}] Scheduled refresh failed:`, error);
-  }
-}
-
-function startScheduledRefresh() {
-  if (scheduledRefreshInterval) {
-    clearInterval(scheduledRefreshInterval);
-  }
-  
-  scheduledRefreshInterval = setInterval(async () => {
-    await refreshData();
-  }, REFRESH_INTERVAL_MS);
-  
-  console.log(`Scheduled refresh started - will refresh every ${REFRESH_INTERVAL_MS / 1000 / 60} minutes`);
+async function persistedLastUpdated() {
+  const [row] = await db.select({ date: sourceSnapshots.lastSuccess }).from(sourceSnapshots).where(eq(sourceSnapshots.id, "_refresh"));
+  return row?.date ?? null;
 }
 
 async function initializeData() {
@@ -82,10 +61,9 @@ async function initializeData() {
     try {
       console.log("Initializing data...");
       
-      const events = await scrapeAllEvents();
-      await storage.clearEvents();
-      await storage.createManyEvents(events);
-      console.log(`Loaded ${events.length} events`);
+      // Pulled events are already in PostgreSQL; browsing never waits for scraping.
+      const [refresh] = await db.select().from(sourceSnapshots).where(eq(sourceSnapshots.id, "_refresh"));
+      if (refresh?.lastSuccess) storage.setLastUpdated(refresh.lastSuccess);
       
       const restaurantData = getChappaquaRestaurants();
       await storage.clearRestaurants();
@@ -100,10 +78,7 @@ async function initializeData() {
       await storage.createManySpecials(specialsData);
       console.log(`Loaded ${specialsData.length} specials`);
       
-      storage.setLastUpdated(new Date());
       isInitialized = true;
-      
-      startScheduledRefresh();
     } catch (error) {
       console.error("Error initializing data:", error);
       throw error;
@@ -117,6 +92,18 @@ export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
+  // Catch up after Autoscale sleeps. The external scheduler wakes the app at the
+  // specified slots; this check does not re-pull on every visit.
+  app.use("/api", (_req, _res, next) => { checkScheduledRefresh(); next(); });
+  setInterval(checkScheduledRefresh, 60000).unref();
+  app.get("/api/community", async (_req, res) => {
+    try { res.json(await communityResponse()); }
+    catch { res.status(503).json({ error: "Community updates are temporarily unavailable" }); }
+  });
+  app.get("/api/trains", async (_req, res) => {
+    try { res.json(await trainsResponse()); }
+    catch { res.status(503).json({ error: "Train schedules are temporarily unavailable" }); }
+  });
   
   app.get("/api/events", async (req, res) => {
     try {
@@ -158,10 +145,10 @@ export async function registerRoutes(
       }
       
       const events = await storage.getEventsByWeek(weekStart, weekEnd);
-      const lastUpdated = storage.getLastUpdated();
+      const lastUpdated = await persistedLastUpdated();
       
       res.json({
-        events,
+        events: events.filter(isPublicCommunityEvent),
         lastUpdated: lastUpdated?.toISOString() || null,
         weekStart: weekStart.toISOString(),
         weekEnd: weekEnd.toISOString(),
@@ -180,7 +167,7 @@ export async function registerRoutes(
       await initializeData();
       
       const restaurantsWithSpecials = await storage.getRestaurantsWithSpecials();
-      const lastUpdated = storage.getLastUpdated();
+      const lastUpdated = await persistedLastUpdated();
       
       res.json({
         restaurants: restaurantsWithSpecials,
@@ -216,7 +203,7 @@ export async function registerRoutes(
         restaurantName: restaurantMap.get(special.restaurantId) || "Unknown",
       }));
       
-      const lastUpdated = storage.getLastUpdated();
+      const lastUpdated = await persistedLastUpdated();
       
       res.json({
         specials: specialsWithRestaurant,
@@ -231,15 +218,16 @@ export async function registerRoutes(
     }
   });
 
-  app.post("/api/refresh", async (req, res) => {
+  app.post("/api/refresh", requireAdmin, async (req, res) => {
     try {
       console.log("Refreshing all data...");
-      isInitialized = false;
-      initializationPromise = null;
-      await initializeData();
+      const result = await refreshCommunity(req.query.force === "true");
+      const [refresh] = await db.select().from(sourceSnapshots).where(eq(sourceSnapshots.id, "_refresh"));
+      if (refresh?.lastSuccess) storage.setLastUpdated(refresh.lastSuccess);
       
       res.json({
         success: true,
+        result,
         lastUpdated: storage.getLastUpdated()?.toISOString(),
       });
     } catch (error) {

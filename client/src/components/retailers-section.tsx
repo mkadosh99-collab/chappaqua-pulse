@@ -14,6 +14,7 @@ const CATEGORY_META: Record<string, { label: string; icon: typeof Store; blurb: 
   wellness: { label: "Health & Wellness", icon: Sparkles, blurb: "Salons, spas, fitness, and personal care." },
   service: { label: "Services", icon: Wrench, blurb: "Professional, financial, and everyday services." },
   civic: { label: "Civic & Community", icon: Building2, blurb: "Banks, town offices, and community institutions." },
+  education: { label: "Education", icon: Building2, blurb: "Child care, tutoring, music, and learning programs." },
 };
 
 const CLUSTER_LABELS: Record<string, string> = {
@@ -25,7 +26,7 @@ const CLUSTER_LABELS: Record<string, string> = {
   station_plaza: "Station Plaza",
 };
 
-const CATEGORY_ORDER = ["food", "apparel", "specialty", "home", "wellness", "service", "civic"];
+const CATEGORY_ORDER = ["food", "apparel", "specialty", "home", "wellness", "service", "civic", "education"];
 
 function searchUrlFor(name: string) {
   return `https://www.google.com/search?q=${encodeURIComponent(`${name} Chappaqua NY`)}`;
@@ -70,7 +71,7 @@ export function RetailersSection() {
         <div>
           <h2 className="text-2xl font-semibold tracking-tight mb-2">Local Retailers</h2>
           <p className="text-muted-foreground">
-            Browse Chappaqua and Millwood businesses by tenant type. Source: Chappaqua-Millwood Chamber directory.
+            Browse Chappaqua and Millwood businesses by tenant type. Sources: Chappaqua-Millwood Chamber directory and verified public listings.
           </p>
         </div>
         <SubmitBusinessDialog />
@@ -154,21 +155,26 @@ export function RetailersSection() {
                         <span>{r.address}</span>
                       </p>
                     )}
+                    {r.status && <p className="text-xs font-semibold text-primary mb-2">{r.status}</p>}
+                    {r.description && <p className="text-sm text-muted-foreground mb-2">{r.description}</p>}
+                    {r.phone && <p className="text-xs mb-2"><a href={`tel:${r.phone}`}>{r.phone}</a></p>}
+                    {r.email && <p className="text-xs mb-2"><a href={`mailto:${r.email}`}>{r.email}</a></p>}
                     {CLUSTER_LABELS[r.cluster] && (
                       <p className="text-[11px] uppercase tracking-wide text-muted-foreground/80 mb-3">
                         {CLUSTER_LABELS[r.cluster]}
                       </p>
                     )}
+                    {r.verificationNote && <p className="text-xs text-muted-foreground mt-2">{r.verificationNote}</p>}
                     <div className="flex flex-wrap gap-2 mt-2">
                       <a
-                        href={searchUrlFor(r.name)}
+                        href={r.website || searchUrlFor(r.name)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
                         data-testid={`link-retailer-website-${r.id}`}
                       >
                         <ExternalLink className="w-3 h-3" />
-                        Find website
+                        {r.website ? "Visit website" : "Find website"}
                       </a>
                       {r.address && (
                         <a

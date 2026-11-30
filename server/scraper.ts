@@ -1,6 +1,8 @@
 import * as cheerio from "cheerio";
 import { type InsertEvent, type EventCategory } from "@shared/schema";
 import { addDays, parse, isValid, startOfWeek, format } from "date-fns";
+import { fromZonedTime } from "date-fns-tz";
+import { eventDate, NY, fetchText } from "./source-parsers";
 
 interface ScrapedEvent {
   title: string;
@@ -15,27 +17,11 @@ interface ScrapedEvent {
   imageUrl?: string;
 }
 
-async function fetchWithTimeout(url: string, timeout = 12000): Promise<string> {
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), timeout);
-  try {
-    const response = await fetch(url, {
-      signal: controller.signal,
-      headers: {
-        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
-        "Accept-Language": "en-US,en;q=0.5",
-      },
-    });
-    if (!response.ok) throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-    return await response.text();
-  } finally {
-    clearTimeout(timeoutId);
-  }
-}
+const fetchWithTimeout = fetchText;
 
-function parseDateTime(dateStr: string): Date | null {
+export function parseDateTime(dateStr: string): Date | null {
   const cleanDate = dateStr.trim();
+  if (/^\d{4}-\d\d-\d\d/.test(cleanDate)) return eventDate(cleanDate);
   const formats = [
     "MMMM d, yyyy",
     "MMM d, yyyy",
@@ -51,10 +37,10 @@ function parseDateTime(dateStr: string): Date | null {
     try {
       const parsed = parse(cleanDate, formatStr, new Date());
       if (isValid(parsed)) {
-        if (!cleanDate.includes(String(new Date().getFullYear()))) {
+        if (!/\b\d{4}\b/.test(cleanDate)) {
           parsed.setFullYear(new Date().getFullYear());
         }
-        return parsed;
+        return fromZonedTime(parsed, NY);
       }
     } catch { continue; }
   }
@@ -62,7 +48,7 @@ function parseDateTime(dateStr: string): Date | null {
 }
 
 // Scrape Chappaqua Library events using their Drupal calendar list view
-async function scrapeLibraryEvents(): Promise<ScrapedEvent[]> {
+export async function scrapeLibraryEvents(): Promise<ScrapedEvent[]> {
   const events: ScrapedEvent[] = [];
   try {
     const url = "https://www.chappaqualibrary.org/events/upcoming";
@@ -127,12 +113,13 @@ async function scrapeLibraryEvents(): Promise<ScrapedEvent[]> {
     console.log(`Library scraper found ${events.length} events`);
   } catch (error) {
     console.error("Error scraping library events:", error);
+    throw error;
   }
   return events;
 }
 
 // Scrape Town of New Castle calendar using Schema.org microdata embedded in the page
-async function scrapeTownCalendar(): Promise<ScrapedEvent[]> {
+export async function scrapeTownCalendar(): Promise<ScrapedEvent[]> {
   const events: ScrapedEvent[] = [];
   try {
     const today = new Date();
@@ -205,6 +192,7 @@ async function scrapeTownCalendar(): Promise<ScrapedEvent[]> {
     console.log(`Town calendar scraper found ${events.length} events`);
   } catch (error) {
     console.error("Error scraping town calendar:", error);
+    throw error;
   }
   return events;
 }
@@ -213,7 +201,7 @@ async function scrapeTownCalendar(): Promise<ScrapedEvent[]> {
 // The department posts its events on the town CivicPlus calendar under the
 // "Recreation & Parks", "Senior Programs" and "Dance" categories. We walk the
 // monthly calendar grid for the season ahead and pull those categories out.
-async function scrapeRecreationEvents(): Promise<ScrapedEvent[]> {
+export async function scrapeRecreationEvents(): Promise<ScrapedEvent[]> {
   const REC_PAGE = "https://www.mynewcastleny.gov/158/Recreation-Parks";
   const REC_CATEGORY = /recreation|parks|senior|dance/i;
 
@@ -224,8 +212,8 @@ async function scrapeRecreationEvents(): Promise<ScrapedEvent[]> {
     return { month: d.getMonth() + 1, year: d.getFullYear() };
   });
 
-  const perMonth = await Promise.all(
-    months.map(async ({ month, year }) => {
+  const perMonth: ScrapedEvent[][] = [];
+  for (const { month, year } of months) {
       const out: ScrapedEvent[] = [];
       try {
         const url = `https://www.mynewcastleny.gov/Calendar.aspx?month=${month}&year=${year}&calType=0`;
@@ -308,10 +296,10 @@ async function scrapeRecreationEvents(): Promise<ScrapedEvent[]> {
         });
       } catch (error) {
         console.error(`Recreation scraper failed for ${month}/${year}:`, error);
+        throw error;
       }
-      return out;
-    })
-  );
+      perMonth.push(out);
+  }
 
   // Flatten and de-duplicate across months (adjacent month grids overlap on
   // the leading/trailing days).
@@ -329,7 +317,7 @@ async function scrapeRecreationEvents(): Promise<ScrapedEvent[]> {
 }
 
 // Real Chappaqua events for this weekend and next week (sourced May 2, 2026)
-function getRealCurrentEvents(): ScrapedEvent[] {
+export function getRealCurrentEvents(): ScrapedEvent[] {
   const today = new Date();
   const weekStart = startOfWeek(today, { weekStartsOn: 0 }); // Sunday
 

@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, timestamp, integer, boolean } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, timestamp, integer, boolean, jsonb } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -7,6 +7,19 @@ export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   username: text("username").notNull().unique(),
   password: text("password").notNull(),
+});
+
+// Each source retains its last successful payload across refresh failures and restarts.
+export const sourceSnapshots = pgTable("source_snapshots", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  url: text("url").notNull(),
+  kind: text("kind").notNull(),
+  status: text("status").notNull(),
+  message: text("message"),
+  lastAttempt: timestamp("last_attempt", { withTimezone: true }).notNull(),
+  lastSuccess: timestamp("last_success", { withTimezone: true }),
+  payload: jsonb("payload").notNull().default(sql`'[]'::jsonb`),
 });
 
 export const insertUserSchema = createInsertSchema(users).pick({
@@ -132,6 +145,7 @@ export const retailerCategories = [
   "wellness",
   "service",
   "civic",
+  "education",
 ] as const;
 
 export type RetailerCategory = (typeof retailerCategories)[number];
@@ -194,4 +208,10 @@ export type DirectoryBusiness = {
   cluster: string;
   address: string;
   owner: string;
+  website?: string;
+  verificationNote?: string;
+  description?: string;
+  phone?: string;
+  email?: string;
+  status?: string;
 };

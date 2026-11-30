@@ -41,6 +41,11 @@ export function EventCard({ event }: EventCardProps) {
             >
               {event.title}
             </h3>
+            {event.source.includes("(manually listed)") && (
+              <p className="mb-2 text-xs font-medium text-muted-foreground">
+                Manually listed · confirm with organizer
+              </p>
+            )}
             {event.description && (
               <p 
                 className="text-sm text-muted-foreground line-clamp-2"

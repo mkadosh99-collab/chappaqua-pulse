@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "Chappaqua Daily",
+  "short_name": "Chappaqua Daily",
+  "description": "Local events and community information for Chappaqua.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#eaeaee",
+  "theme_color": "#ed7e32",
+  "icons": [
+    { "src": "/icons/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/app-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

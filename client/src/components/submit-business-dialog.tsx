@@ -41,6 +41,7 @@ const CATEGORY_OPTIONS: { value: InsertBusinessSubmission["category"]; label: st
   { value: "wellness", label: "Health & Wellness" },
   { value: "service", label: "Services" },
   { value: "civic", label: "Civic & Community" },
+  { value: "education", label: "Education" },
 ];
 
 const CLUSTER_OPTIONS = [

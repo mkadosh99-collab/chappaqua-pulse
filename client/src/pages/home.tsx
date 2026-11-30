@@ -11,6 +11,7 @@ import { EmptyState } from "@/components/empty-state";
 import { ErrorState } from "@/components/error-state";
 import { Footer } from "@/components/footer";
 import { GetInvolved } from "@/components/get-involved";
+import { CommunityUpdates } from "@/components/community-updates";
 import { RetailersSection } from "@/components/retailers-section";
 import { RestaurantCard } from "@/components/restaurant-card";
 import { SpecialCard } from "@/components/special-card";
@@ -272,23 +273,23 @@ export default function Home() {
 
                   {eventsLoading && <EventGridSkeleton count={6} />}
 
-                  {eventsError && (
-                    <ErrorState onRetry={() => refetchEvents()} />
+                  {!eventsLoading && filteredEvents.length === 0 && (
+                    <div className="py-8 space-y-3">
+                      <h3 className="font-semibold">Explore the community calendars</h3>
+                      <div className="flex flex-wrap gap-4 text-sm">
+                        {[
+                          ["Chappaqua Library", "https://www.chappaqualibrary.org/events/upcoming"],
+                          ["Town calendar", "https://www.mynewcastleny.gov/calendar.aspx"],
+                          ["Recreation & Parks", "https://www.mynewcastleny.gov/158/Recreation-Parks"],
+                          ["Chapp PAC Town calendar", "https://www.mynewcastleny.gov/calendar.aspx?CID=24"],
+                          ["Chappaqua Performing Arts Center", "https://chappaquapac.org/upcoming-events/"],
+                        ].map(([name, url]) => <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="underline">{name}</a>)}
+                      </div>
+                      {selectedCategory && <button className="text-sm underline" onClick={handleClearFilters}>Clear filters</button>}
+                    </div>
                   )}
 
-                  {!eventsLoading && !eventsError && filteredEvents.length === 0 && (
-                    <EmptyState 
-                      title={selectedCategory ? `No ${selectedCategory.replace('-', ' ')} events` : "No events this week"}
-                      description={
-                        selectedCategory 
-                          ? "Try selecting a different category or browsing another week."
-                          : "There are no events scheduled for this week. Try browsing other weeks."
-                      }
-                      onReset={selectedCategory ? handleClearFilters : undefined}
-                    />
-                  )}
-
-                  {!eventsLoading && !eventsError && filteredEvents.length > 0 && (
+                  {!eventsLoading && filteredEvents.length > 0 && (
                     <EventGrid events={filteredEvents} groupByDay={true} />
                   )}
                 </>
@@ -326,6 +327,7 @@ export default function Home() {
           )}
 
           {activeTab === "retailers" && <RetailersSection />}
+          {activeTab === "events" && <CommunityUpdates />}
 
           {activeTab === "specials" && (
             <>

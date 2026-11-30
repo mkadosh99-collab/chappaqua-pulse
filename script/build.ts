@@ -20,6 +20,9 @@ const allowlist = [
   "multer",
   "nanoid",
   "nodemailer",
+  // ESM-only node-fetch must be bundled into the CJS server. Externalizing it
+  // makes the default import depend on Node's require(ESM) interop at runtime.
+  "node-fetch",
   "openai",
   "passport",
   "passport-local",

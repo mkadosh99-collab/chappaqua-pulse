@@ -1,5 +1,55 @@
 [
   {
+    "id": "r_piato", "name": "Piato Greek Kitchen", "category": "food", "cluster": "", "address": "76 King Street, Chappaqua, NY 10514", "owner": "",
+    "website": "https://www.piatogreekkitchen.com/",
+    "description": "Greek restaurant serving traditional Greek dishes.",
+    "status": "Coming Soon",
+    "verificationNote": "Future Chappaqua address supplied by the committee: Ibiza's former storefront. The website currently lists the Croton location."
+  },
+  {
+    "id": "r_old_boy", "name": "OLD BOY", "category": "food", "cluster": "", "address": "", "owner": "",
+    "website": "https://www.oldboyny.com/",
+    "description": "Independent Chappaqua bakery making doughnuts from scratch, with local preorders, pickups and deliveries.",
+    "status": "Coming Soon",
+    "verificationNote": "Storefront coming soon. Existing home-bakery orders are available through its website."
+  },
+  {
+    "id": "r_rotary", "name": "Rotary Club of Chappaqua", "category": "civic", "cluster": "", "address": "", "owner": "",
+    "website": "https://rotaryofchappaqua.com/",
+    "email": "rotaryofchappaqua@gmail.com",
+    "description": "Community service organization supporting charitable projects and local events, including New Castle Community Day."
+  },
+  {
+    "id": "r_monas",
+    "name": "Mona's Sandwich Co.",
+    "category": "food",
+    "cluster": "chappaqua_downtown",
+    "address": "27 S Greeley Ave, Chappaqua, NY 10514",
+    "owner": "",
+    "website": "https://monaswestchester.com/",
+    "description": "Neighborhood sandwich shop preparing sandwiches and other food fresh to order."
+  },
+  {
+    "id": "r_farm_cafe",
+    "name": "The Farm Cafe",
+    "category": "food",
+    "cluster": "chappaqua_downtown",
+    "address": "75 S Greeley Ave, Chappaqua, NY 10514",
+    "owner": "",
+    "website": "https://thefarmcafeny.com/",
+    "description": "Farm-to-table cafe offering coffee, breakfast, lunch and seasonal grab-and-go food.",
+    "verificationNote": "Chappaqua address verified through MapQuest; the business website currently lists its Valhalla location."
+  },
+  {
+    "id": "r_oak_lane",
+    "name": "Oak Lane Child Care Center",
+    "category": "education",
+    "cluster": "",
+    "address": "49 Memorial Dr, Chappaqua, NY 10514",
+    "owner": "",
+    "website": "https://www.oaklaneccc.org/"
+  },
+  {
     "id": "r_000",
     "name": "Basso",
     "category": "food",
@@ -9,6 +59,7 @@
   },
   {
     "id": "r_001",
+    "website": "https://boboscafe.net",
     "name": "Bobo's Cafe",
     "category": "food",
     "cluster": "chappaqua_downtown",
@@ -17,6 +68,7 @@
   },
   {
     "id": "r_002",
+    "website": "https://chappaquavillagemarket.com",
     "name": "Chappaqua Village Market",
     "category": "food",
     "cluster": "chappaqua_downtown",
@@ -24,23 +76,8 @@
     "owner": "Vinny Milazzo"
   },
   {
-    "id": "r_003",
-    "name": "Green and Tonic",
-    "category": "food",
-    "cluster": "chappaqua_downtown",
-    "address": "75 S Greeley Ave, Chappaqua NY  10514",
-    "owner": ""
-  },
-  {
-    "id": "r_004",
-    "name": "Ibiza Kitchen",
-    "category": "food",
-    "cluster": "chappaqua_downtown",
-    "address": "76 King Street, Chappaqua NY  10514",
-    "owner": ""
-  },
-  {
     "id": "r_005",
+    "website": "https://lejardinchappaqua.com",
     "name": "Le Jardin",
     "category": "food",
     "cluster": "chappaqua_downtown",
@@ -80,14 +117,6 @@
     "owner": ""
   },
   {
-    "id": "r_010",
-    "name": "Bentley Jane",
-    "category": "apparel",
-    "cluster": "chappaqua_downtown",
-    "address": "75 S Greeley Ave, Chappaqua NY  10514",
-    "owner": ""
-  },
-  {
     "id": "r_011",
     "name": "Cosmetic Boutique",
     "category": "apparel",
@@ -97,6 +126,7 @@
   },
   {
     "id": "r_012",
+    "website": "https://familybritches.com",
     "name": "Family Britches",
     "category": "apparel",
     "cluster": "chappaqua_downtown",
@@ -105,6 +135,7 @@
   },
   {
     "id": "r_013",
+    "website": "https://hip-kid.com",
     "name": "Hip Kid",
     "category": "apparel",
     "cluster": "chappaqua_downtown",
@@ -113,6 +144,7 @@
   },
   {
     "id": "r_014",
+    "website": "https://houseof29.com",
     "name": "House of 29",
     "category": "apparel",
     "cluster": "chappaqua_downtown",
@@ -145,6 +177,7 @@
   },
   {
     "id": "r_018",
+    "website": "https://www.susanlawrence.com/",
     "name": "Susan Lawrence",
     "category": "apparel",
     "cluster": "chappaqua_downtown",
@@ -161,6 +194,7 @@
   },
   {
     "id": "r_020",
+    "website": "http://breezegifts.com/",
     "name": "Breeze Gifts",
     "category": "specialty",
     "cluster": "chappaqua_downtown",
@@ -177,6 +211,7 @@
   },
   {
     "id": "r_022",
+    "website": "https://chappaquawine.com",
     "name": "Chappaqua Wines",
     "category": "specialty",
     "cluster": "chappaqua_downtown",
@@ -185,6 +220,7 @@
   },
   {
     "id": "r_023",
+    "website": "https://desiresbymikolay.com",
     "name": "Desires By Mikolay",
     "category": "specialty",
     "cluster": "chappaqua_downtown",
@@ -217,6 +253,7 @@
   },
   {
     "id": "r_027",
+    "website": "https://www.kingsscribe.com",
     "name": "King's Scribe",
     "category": "specialty",
     "cluster": "chappaqua_downtown",
@@ -233,6 +270,7 @@
   },
   {
     "id": "r_029",
+    "website": "https://scatteredbooks.com",
     "name": "Scattered Books",
     "category": "specialty",
     "cluster": "chappaqua_downtown",
@@ -281,6 +319,7 @@
   },
   {
     "id": "r_035",
+    "website": "https://breathepilatesandyoga.com",
     "name": "Breathe Pilates",
     "category": "wellness",
     "cluster": "chappaqua_downtown",
@@ -297,6 +336,7 @@
   },
   {
     "id": "r_037",
+    "website": "https://diegohairstudio.com",
     "name": "Diego's Hair Studio",
     "category": "wellness",
     "cluster": "chappaqua_downtown",
@@ -305,6 +345,7 @@
   },
   {
     "id": "r_038",
+    "website": "http://emmaryspa.com",
     "name": "Emmary Day Spa",
     "category": "wellness",
     "cluster": "chappaqua_downtown",
@@ -313,6 +354,7 @@
   },
   {
     "id": "r_039",
+    "website": "https://www.eyegallerychappaqua.com",
     "name": "Eye Gallery",
     "category": "wellness",
     "cluster": "chappaqua_downtown",
@@ -385,6 +427,7 @@
   },
   {
     "id": "r_048",
+    "website": "https://chappaquacleaners.com",
     "name": "Chappaqua Cleaners",
     "category": "service",
     "cluster": "chappaqua_downtown",
@@ -457,6 +500,7 @@
   },
   {
     "id": "r_057",
+    "website": "https://www.raveis.com/Agent/TedHolmes/",
     "name": "William Raveis",
     "category": "service",
     "cluster": "chappaqua_downtown",
@@ -466,13 +510,14 @@
   {
     "id": "r_058",
     "name": "Amadeus Conservatory",
-    "category": "civic",
+    "category": "education",
     "cluster": "chappaqua_downtown",
     "address": "201 King Street, Chappaqua NY 10514",
     "owner": "Deborah Molodofsky"
   },
   {
     "id": "r_059",
+    "website": "https://www.chappaquafarmersmarket.org/",
     "name": "Chappaqua Farmer's Market",
     "category": "civic",
     "cluster": "chappaqua_downtown",
@@ -489,7 +534,7 @@
   },
   {
     "id": "r_061",
-    "name": "Indipendent Living  Inc",
+    "name": "Independent Living Inc",
     "category": "civic",
     "cluster": "chappaqua_downtown",
     "address": "101 King Street, Chappaqua NY 10514",
@@ -498,7 +543,7 @@
   {
     "id": "r_062",
     "name": "Make Inspires",
-    "category": "civic",
+    "category": "education",
     "cluster": "chappaqua_downtown",
     "address": "75 South Greeley Ave, Chappaqua NY  10514",
     "owner": "Deidre Dunham"
@@ -506,7 +551,7 @@
   {
     "id": "r_063",
     "name": "Making Headways Children's Workshop",
-    "category": "civic",
+    "category": "education",
     "cluster": "chappaqua_downtown",
     "address": "115 King Street, Chappaqua NY 10514",
     "owner": "Daniel Lipka"
@@ -514,7 +559,7 @@
   {
     "id": "r_064",
     "name": "Mathnasium Learning Center",
-    "category": "civic",
+    "category": "education",
     "cluster": "chappaqua_downtown",
     "address": "75 S. Greeley Ave, Chappaqua NY  10514",
     "owner": "Dan Cherico"
@@ -522,7 +567,7 @@
   {
     "id": "r_065",
     "name": "Music In Chappaqua",
-    "category": "civic",
+    "category": "education",
     "cluster": "chappaqua_downtown",
     "address": "225 N Greeley Ave, Chappaqua NY  10514",
     "owner": ""
@@ -625,11 +670,14 @@
   },
   {
     "id": "r_078",
-    "name": "ROCKS Jewlery and Gifts",
+    "name": "ROCKS Jewelry Gifts Home (Chappaqua)",
     "category": "specialty",
-    "cluster": "chappaqua_crossing",
-    "address": "480 N Bedford Rd, Chappaqua NY 10514",
-    "owner": "Tanya"
+    "cluster": "chappaqua_downtown",
+    "address": "75 South Greeley Ave, Chappaqua, NY 10514",
+    "owner": "",
+    "website": "https://www.rocksjewelrygiftshome.com/",
+    "phone": "914-219-5808",
+    "description": "Jewelry, gifts and home decor shop offering jewelry repairs, custom work and interior design services."
   },
   {
     "id": "r_079",
@@ -689,11 +737,14 @@
   },
   {
     "id": "r_086",
-    "name": "Chappaqua Playhouse Performing Arts Center",
+    "name": "ChappPAC — Chappaqua Performing Arts Center",
     "category": "civic",
     "cluster": "chappaqua_crossing",
     "address": "480 N Bedford Rd, Chappaqua NY 10514",
-    "owner": ""
+    "owner": "",
+    "website": "https://chappaquapac.org/",
+    "phone": "914-598-7648",
+    "description": "Community performing arts venue presenting concerts, theater and other live performances."
   },
   {
     "id": "r_087",
@@ -713,6 +764,7 @@
   },
   {
     "id": "r_089",
+    "website": "https://worldcupschools.com",
     "name": "World Cup School",
     "category": "service",
     "cluster": "chappaqua_outlier",
@@ -745,6 +797,7 @@
   },
   {
     "id": "r_093",
+    "website": "https://tazzacafeny.com",
     "name": "Tazza Café and Espresso Bar",
     "category": "food",
     "cluster": "millwood",
@@ -769,6 +822,7 @@
   },
   {
     "id": "r_096",
+    "website": "https://drugmarts.com",
     "name": "Drug Mart",
     "category": "specialty",
     "cluster": "millwood",
@@ -825,6 +879,7 @@
   },
   {
     "id": "r_103",
+    "website": "https://www.theinsidepress.com",
     "name": "Inside Press",
     "category": "service",
     "cluster": "millwood",
@@ -873,6 +928,7 @@
   },
   {
     "id": "r_109",
+    "website": "https://www.kingstreetcreatives.com/",
     "name": "King Street Creatives",
     "category": "service",
     "cluster": "chappaqua_downtown",

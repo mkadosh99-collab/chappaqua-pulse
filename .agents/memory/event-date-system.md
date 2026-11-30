@@ -7,9 +7,9 @@ description: How curated events get their dates, and how to add fixed-date event
 
 There are two kinds of curated events:
 
-- **Recurring/weekly** events in `getRealCurrentEvents()` use a `day(offset, h, m)` helper that
-  computes dates **relative to the current week's Sunday**. They re-anchor to whatever week the
-  server is in, so they always show "this week / next week".
+- **Legacy hand-authored** events use a week-relative date helper. They must be
+  imported only once and visibly labelled manual, not regenerated weekly.
+  Automatic recurrence without organizer confirmation made stale listings appear fresh.
 - **Fixed-calendar** events (e.g. the New Castle Parks & Rec 2026 season in `getParksAndRecEvents()`)
   must use absolute `new Date(year, monthIndex, day, h, m)` — `monthIndex` is 0-based (Jan=0).
   Do NOT use the relative `day()` helper for these, or they'll drift to the current week.

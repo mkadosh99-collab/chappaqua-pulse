@@ -17,6 +17,12 @@ export function Header({ activeTab = "events", onTabChange, onToday }: HeaderPro
     onTabChange?.(tab);
     setMenuOpen(false);
   };
+  const openCommunity = () => {
+    selectTab("events");
+    window.setTimeout(() => {
+      document.getElementById("community-updates")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 0);
+  };
 
   return (
     <>
@@ -24,12 +30,12 @@ export function Header({ activeTab = "events", onTabChange, onToday }: HeaderPro
         <div className="mx-auto max-w-[1440px] px-5 md:px-10">
           <div className="flex min-h-[78px] items-center justify-between gap-5">
             <a href="/" className="font-editorial text-[19px] font-medium tracking-[-.055em] text-[#ed7e32]" data-testid="text-app-title">Chappaqua Pulse</a>
-            <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary navigation">
+            <nav className="hidden items-center gap-4 xl:flex" aria-label="Primary navigation">
               <button onClick={() => selectTab("events")} className="pulse-nav-link" data-testid="link-nav-events">Events</button>
               <button onClick={() => selectTab("specials")} className="pulse-nav-link" data-testid="link-nav-dining">Dining &amp; Specials</button>
               <button onClick={() => selectTab("retailers")} className="pulse-nav-link" data-testid="link-nav-retailers">Retailers</button>
-              <a href="/living-map.html" className="pulse-nav-link" data-testid="link-nav-living-map">Living Map</a>
               <a href="#get-involved" className="pulse-nav-link" data-testid="link-nav-get-involved">Get involved</a>
+              <a href="#community-updates" onClick={openCommunity} className="pulse-nav-link" data-testid="link-nav-community">Community updates</a>
               <a href="mailto:hello@chappaquadaily.com?subject=Submit%20an%20Event" className="pulse-nav-link">Submit event</a>
             </nav>
             <div className="flex items-center gap-2">
@@ -38,12 +44,13 @@ export function Header({ activeTab = "events", onTabChange, onToday }: HeaderPro
                 <input type="search" placeholder="Search this page" onFocus={(event) => event.currentTarget.placeholder = "Use Cmd/Ctrl + F"} className="h-10 w-[154px] rounded-full border border-[#ed7e32]/40 bg-transparent pl-9 pr-3 text-[11px] outline-none transition focus:w-[185px] focus:border-[#ed7e32]" data-testid="input-global-search" />
               </label>
               <ThemeToggle />
-              <button type="button" onClick={() => setMenuOpen(!menuOpen)} className="grid h-9 w-9 place-items-center lg:hidden" aria-expanded={menuOpen} aria-label="Toggle navigation">{menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
+              <button type="button" onClick={() => setMenuOpen(!menuOpen)} className="grid h-9 w-9 place-items-center xl:hidden" aria-expanded={menuOpen} aria-label="Toggle navigation">{menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
             </div>
           </div>
-          {menuOpen && <nav className="grid border-t border-black/10 py-3 lg:hidden" aria-label="Mobile navigation">
+          {menuOpen && <nav className="grid border-t border-black/10 py-3 xl:hidden" aria-label="Mobile navigation">
             <a href="#get-involved" onClick={() => setMenuOpen(false)} className="pulse-mobile-link">Get involved</a>
-            <button onClick={() => selectTab("events")} className="pulse-mobile-link">Events</button><button onClick={() => selectTab("specials")} className="pulse-mobile-link">Dining &amp; Specials</button><button onClick={() => selectTab("retailers")} className="pulse-mobile-link">Retailers</button><a href="/living-map.html" className="pulse-mobile-link">Living Map</a><a href="mailto:hello@chappaquadaily.com?subject=Submit%20an%20Event" className="pulse-mobile-link">Submit event</a>
+            <a href="#community-updates" onClick={openCommunity} className="pulse-mobile-link">Community updates</a>
+            <button onClick={() => selectTab("events")} className="pulse-mobile-link">Events</button><button onClick={() => selectTab("specials")} className="pulse-mobile-link">Dining &amp; Specials</button><button onClick={() => selectTab("retailers")} className="pulse-mobile-link">Retailers</button><a href="mailto:hello@chappaquadaily.com?subject=Submit%20an%20Event" className="pulse-mobile-link">Submit event</a>
           </nav>}
         </div>
       </header>

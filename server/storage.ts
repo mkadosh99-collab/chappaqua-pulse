@@ -12,9 +12,11 @@ import {
   type InsertBusinessSubmission,
   type SubmissionStatus,
   businessSubmissions,
+  events as eventTable,
 } from "@shared/schema";
+import { withDatabaseRetry } from "./database-retry";
 import { db } from "./db";
-import { eq, desc } from "drizzle-orm";
+import { eq, desc, and, gte, lte } from "drizzle-orm";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -267,4 +269,25 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+class PersistentEventStorage extends MemStorage {
+  override async getEvents(): Promise<Event[]> {
+    return withDatabaseRetry(async () => db.select().from(eventTable));
+  }
+  override async getEventsByWeek(start: Date, end: Date): Promise<Event[]> {
+    return withDatabaseRetry(async () => db.select().from(eventTable).where(and(gte(eventTable.date, start), lte(eventTable.date, end))));
+  }
+  override async getEventsByCategory(category: EventCategory): Promise<Event[]> {
+    return withDatabaseRetry(async () => db.select().from(eventTable).where(eq(eventTable.category, category)));
+  }
+  override async createEvent(event: InsertEvent): Promise<Event> {
+    const [created] = await db.insert(eventTable).values({ ...event, category: event.category as EventCategory }).returning();
+    return created;
+  }
+  override async createManyEvents(items: InsertEvent[]): Promise<Event[]> {
+    return items.length ? db.insert(eventTable).values(items.map(e => ({ ...e, category: e.category as EventCategory }))).returning() : [];
+  }
+  override async clearEvents(): Promise<void> {
+    await db.delete(eventTable);
+  }
+}
+export const storage = new PersistentEventStorage();

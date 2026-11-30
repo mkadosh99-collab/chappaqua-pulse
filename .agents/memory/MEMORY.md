@@ -1,2 +1,6 @@
+- [Home-screen app](home-screen-app.md) — Chappaqua Daily installation identity; keep time-sensitive data network-only rather than showing stale offline listings.
+- [Directory verification](directory-policy.md) — verify public business details, flag uncertain locations, and respect Task Force closure reports.
+- [Production bundle compatibility](production-bundle.md) — test transport changes through the compiled server; ESM default imports can work in tsx but fail in CommonJS.
 - [Event date system](event-date-system.md) — curated events use a week-relative day() helper; fixed-date events must use absolute new Date(); /api/events supports from+to range.
 - [Recreation & Parks scraper](recreation-scraper.md) — scrape CivicPlus monthly grid; take dates from schema.org startDate microdata, never the parentdiv `_N` id suffix.
+- [Community collection policy](community-collection.md) — persist source data, retain last-good snapshots, use Mon/Thu New York refreshes, and never label static train schedules LIVE.

@@ -231,6 +231,20 @@
   }
   .guide-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px hsl(0 0% 5% / .11); border-color: hsl(var(--secondary) / .65); }
   .paper-rule { border-color: hsl(var(--primary) / .16); }
+  .community-panel {
+    border: 1px solid hsl(var(--border));
+    border-radius: 1rem;
+    background: hsl(var(--card));
+  }
+  .community-link {
+    text-underline-offset: 4px;
+  }
+  .community-link:hover { text-decoration: underline; }
+  .community-link:focus-visible {
+    outline: 2px solid hsl(var(--secondary));
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
 
   /* Hide scrollbar for horizontal filter scrolling */
   .scrollbar-hide {
