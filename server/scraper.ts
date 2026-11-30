@@ -51,8 +51,18 @@ export function parseDateTime(dateStr: string): Date | null {
 export async function scrapeLibraryEvents(): Promise<ScrapedEvent[]> {
   const events: ScrapedEvent[] = [];
   try {
-    const url = "https://www.chappaqualibrary.org/events/upcoming";
-    const html = await fetchWithTimeout(url);
+    // The library lists about a week per page; read four pages so the month
+    // view has upcoming events beyond the current week.
+    const base = "https://www.chappaqualibrary.org/events/upcoming";
+    const seenLinks = new Set<string>();
+    for (let page = 0; page < 4; page++) {
+    let html: string;
+    try {
+      html = await fetchWithTimeout(page ? `${base}?page=${page}` : base);
+    } catch (error) {
+      if (page === 0) throw error;
+      break; // later pages are a bonus; keep what was already read
+    }
     const $ = cheerio.load(html);
 
     $("article.event-card").each((_, el) => {
@@ -86,6 +96,8 @@ export async function scrapeLibraryEvents(): Promise<ScrapedEvent[]> {
       const description = $el.find(".field-container p").first().text().trim();
       const imgSrc = $el.find("img").attr("src") || "";
       const href = linkEl.attr("href") || "";
+      if (seenLinks.has(href)) return;
+      seenLinks.add(href);
 
       // Determine category from program type
       const programType = $el.find(".lc-list-event-program-type").text().toLowerCase();
@@ -110,6 +122,7 @@ export async function scrapeLibraryEvents(): Promise<ScrapedEvent[]> {
         imageUrl: imgSrc.startsWith("http") ? imgSrc : (imgSrc ? `https://www.chappaqualibrary.org${imgSrc}` : undefined),
       });
     });
+    }
     console.log(`Library scraper found ${events.length} events`);
   } catch (error) {
     console.error("Error scraping library events:", error);
@@ -118,44 +131,66 @@ export async function scrapeLibraryEvents(): Promise<ScrapedEvent[]> {
   return events;
 }
 
-// Scrape Town of New Castle calendar using Schema.org microdata embedded in the page
+// Scrape the Town of New Castle calendar. The town site only renders one month
+// per page, so walk the current month and the next two; a single request missed
+// every event after the month boundary (for example a December 11 event when
+// read in late November).
 export async function scrapeTownCalendar(): Promise<ScrapedEvent[]> {
   const events: ScrapedEvent[] = [];
-  try {
-    const today = new Date();
-    const monthStr = format(today, "MM");
-    const yearStr = format(today, "yyyy");
-    const endDate = addDays(today, 21);
-    const endMonthStr = format(endDate, "MM");
-    const endYearStr = format(endDate, "yyyy");
-
-    const url = `https://www.mynewcastleny.gov/calendar.aspx?startDate=${monthStr}/01/${yearStr}&endDate=${endMonthStr}/30/${endYearStr}`;
-    const html = await fetchWithTimeout(url);
+  const seen = new Set<string>();
+  const today = new Date();
+  for (let i = 0; i < 3; i++) {
+    const d = new Date(today.getFullYear(), today.getMonth() + i, 1);
+    const url = `https://www.mynewcastleny.gov/Calendar.aspx?month=${d.getMonth() + 1}&year=${d.getFullYear()}&calType=0`;
+    let html: string;
+    try {
+      html = await fetchWithTimeout(url);
+    } catch (error) {
+      console.error("Error scraping town calendar:", error);
+      if (i === 0) throw error;
+      break; // later months are a bonus; keep what was already read
+    }
     const $ = cheerio.load(html);
 
-    // Find all hidden event microdata blocks
-    $("[itemtype='http://schema.org/Event']").each((_, el) => {
+    // Each event is a visible popover (category, time, location, event id)
+    // followed by a hidden schema.org Event block with the reliable start date.
+    let pending: { category: string; time: string; location: string; eid: string } | null = null;
+    $('div[id^="parentdiv"], [itemtype="http://schema.org/Event"]').each((_, el) => {
       const $el = $(el);
+      const id = $el.attr("id") || "";
+      if (id.startsWith("parentdiv")) {
+        const category = $el.find(".visuallyHidden").first().text().replace(/^Category:\s*/i, "").trim();
+        let time = "";
+        let location = "";
+        $el.find("dt").each((_, dt) => {
+          const label = $(dt).text().trim().toLowerCase();
+          const dd = $(dt).next("dd").text().replace(/[\u2009\u00a0]/g, " ").trim();
+          if (label.startsWith("when")) time = dd;
+          else if (label.startsWith("location")) location = dd;
+        });
+        pending = { category, time, location, eid: (id.match(/parentdiv(\d+)/) || [])[1] || "" };
+        return;
+      }
+      const m = pending || { category: "", time: "", location: "", eid: "" };
+      pending = null;
+      // Recreation, senior and dance listings are collected by scrapeRecreationEvents.
+      if (/recreation|parks|senior|dance/i.test(m.category)) return;
+
       const title = $el.find("[itemprop='name']").first().text().trim();
       if (!title || title.length < 3) return;
-
-      const startDateStr = $el.find("[itemprop='startDate']").attr("content") ||
-        $el.find("[itemprop='startDate']").text().trim();
+      const sd = $el.find("[itemprop='startDate']").first();
+      const startDateStr = sd.attr("content") || sd.text().trim();
       if (!startDateStr) return;
-
       const eventDate = parseDateTime(startDateStr);
       if (!eventDate) return;
+      const key = `${title}|${eventDate.toISOString()}`;
+      if (seen.has(key)) return;
+      seen.add(key);
 
-      // Get time from the tooltip
-      const tooltipId = $el.closest("[id^='showDetails']").attr("id") || "";
-      const parentDiv = $el.closest(".monthItem");
-      const timeEl = parentDiv.find("dd").first();
-      const timeStr = timeEl.text().trim().replace(/\u2009/g, " ");
+      const locationName = m.location.replace(/^Event Location$/i, "") ||
+        $el.find("[itemprop='location'] [itemprop='name']").text().trim();
 
-      const locationName = $el.find("[itemprop='location'] [itemprop='name']").text().trim() ||
-        $el.find(".name p").text().trim();
-
-      // Categorize by title/location
+      // Categorize by title
       let category: EventCategory = "community";
       const titleLower = title.toLowerCase();
       if (titleLower.includes("board") || titleLower.includes("planning") || titleLower.includes("town board") ||
@@ -167,33 +202,22 @@ export async function scrapeTownCalendar(): Promise<ScrapedEvent[]> {
       } else if (titleLower.includes("senior") || titleLower.includes("recreation") || titleLower.includes("fitness") ||
                  titleLower.includes("yoga") || titleLower.includes("hike") || titleLower.includes("sport")) {
         category = "recreation";
-      } else if (titleLower.includes("farmer") || titleLower.includes("market") || titleLower.includes("shed") ||
-                 titleLower.includes("tea") || titleLower.includes("wine") || titleLower.includes("concert") ||
-                 titleLower.includes("art") || titleLower.includes("mental health") || titleLower.includes("health")) {
-        category = "community";
       }
-
-      // EID from a nearby link
-      const eidMatch = html.match(new RegExp(`EID=(\\d+).*?${title.slice(0, 20).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "s"));
-      const eid = eidMatch ? eidMatch[1] : "";
 
       events.push({
         title: title.slice(0, 200),
         date: eventDate,
-        time: timeStr || undefined,
+        time: m.time || undefined,
         location: locationName || "Town of New Castle",
         category,
         source: "Town of New Castle",
-        sourceUrl: eid
-          ? `https://www.mynewcastleny.gov/Calendar.aspx?EID=${eid}`
+        sourceUrl: m.eid
+          ? `https://www.mynewcastleny.gov/Calendar.aspx?EID=${m.eid}`
           : "https://www.mynewcastleny.gov/calendar.aspx",
       });
     });
-    console.log(`Town calendar scraper found ${events.length} events`);
-  } catch (error) {
-    console.error("Error scraping town calendar:", error);
-    throw error;
   }
+  console.log(`Town calendar scraper found ${events.length} events`);
   return events;
 }
 
