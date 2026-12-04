@@ -1,20 +1,35 @@
 [
   {
-    "id": "r_piato", "name": "Piato Greek Kitchen", "category": "food", "cluster": "", "address": "76 King Street, Chappaqua, NY 10514", "owner": "",
+    "id": "r_piato",
+    "name": "Piato Greek Kitchen",
+    "category": "food",
+    "cluster": "",
+    "address": "76 King Street, Chappaqua, NY 10514",
+    "owner": "",
     "website": "https://www.piatogreekkitchen.com/",
     "description": "Greek restaurant serving traditional Greek dishes.",
     "status": "Coming Soon",
     "verificationNote": "Future Chappaqua address supplied by the committee: Ibiza's former storefront. The website currently lists the Croton location."
   },
   {
-    "id": "r_old_boy", "name": "OLD BOY", "category": "food", "cluster": "", "address": "", "owner": "",
+    "id": "r_old_boy",
+    "name": "OLD BOY",
+    "category": "food",
+    "cluster": "",
+    "address": "",
+    "owner": "",
     "website": "https://www.oldboyny.com/",
     "description": "Independent Chappaqua bakery making doughnuts from scratch, with local preorders, pickups and deliveries.",
     "status": "Coming Soon",
     "verificationNote": "Storefront coming soon. Existing home-bakery orders are available through its website."
   },
   {
-    "id": "r_rotary", "name": "Rotary Club of Chappaqua", "category": "civic", "cluster": "", "address": "", "owner": "",
+    "id": "r_rotary",
+    "name": "Rotary Club of Chappaqua",
+    "category": "civic",
+    "cluster": "",
+    "address": "",
+    "owner": "",
     "website": "https://rotaryofchappaqua.com/",
     "email": "rotaryofchappaqua@gmail.com",
     "description": "Community service organization supporting charitable projects and local events, including New Castle Community Day."
@@ -190,7 +205,8 @@
     "category": "apparel",
     "cluster": "chappaqua_downtown",
     "address": "91 Bedford Road, Chappaqua NY  10514",
-    "owner": ""
+    "owner": "",
+    "website": "https://bookuntied.com/"
   },
   {
     "id": "r_020",
@@ -250,7 +266,8 @@
     "category": "specialty",
     "cluster": "chappaqua_downtown",
     "address": "26 South Greeley Ave, Chappaqua NY 10514",
-    "owner": "Virginia Shasha"
+    "owner": "Virginia Shasha",
+    "website": "https://icdjewelry.com/"
   },
   {
     "id": "r_027",
@@ -443,7 +460,8 @@
     "category": "service",
     "cluster": "chappaqua_downtown",
     "address": "26 S Greeley Ave Suite5, Chappaqua  NY 10514",
-    "owner": "Sadaf Lodhi"
+    "owner": "Sadaf Lodhi",
+    "website": "https://drsadaf.com/"
   },
   {
     "id": "r_050",
@@ -451,7 +469,8 @@
     "category": "service",
     "cluster": "chappaqua_downtown",
     "address": "45 South Greeley Ave, Chappaqua NY  10514",
-    "owner": ""
+    "owner": "",
+    "website": "https://www.houlihanlawrence.com/"
   },
   {
     "id": "r_051",
@@ -533,7 +552,8 @@
     "category": "civic",
     "cluster": "chappaqua_downtown",
     "address": "11 Senter St, Chappaqua NY  10514",
-    "owner": ""
+    "owner": "",
+    "website": "https://chappaquafd.org/"
   },
   {
     "id": "r_061",
@@ -639,7 +659,8 @@
     "category": "food",
     "cluster": "chappaqua_crossing",
     "address": "480 N Bedford Road, Chappaqua NY  10514",
-    "owner": "914-855-0123"
+    "owner": "914-855-0123",
+    "website": "https://biaamericankitchen.com/"
   },
   {
     "id": "r_074",
@@ -758,7 +779,8 @@
     "category": "food",
     "cluster": "chappaqua_outlier",
     "address": "11 Kittle Road, Chappaqua NY 10514",
-    "owner": "Krase Family"
+    "owner": "Krase Family",
+    "website": "https://thekittlehouseinn.com/"
   },
   {
     "id": "r_088",
@@ -932,7 +954,8 @@
     "category": "civic",
     "cluster": "millwood",
     "address": "100 Millwood Road, Millwood NY  10546",
-    "owner": "Greg Santone"
+    "owner": "Greg Santone",
+    "website": "https://www.millwoodfire.org/"
   },
   {
     "id": "r_109",
@@ -942,5 +965,351 @@
     "cluster": "chappaqua_downtown",
     "address": "100 King Street, Chappaqua NY  10514",
     "owner": ""
+  },
+  {
+    "id": "r_110",
+    "name": "Chappaqua Auto Spa",
+    "category": "service",
+    "cluster": "chappaqua_downtown",
+    "address": "25 S Bedford Road, Chappaqua NY  10514",
+    "owner": ""
+  },
+  {
+    "id": "r_111",
+    "name": "Birchwood Swim and Tennis",
+    "category": "civic",
+    "cluster": "",
+    "address": "",
+    "owner": "",
+    "website": "https://birchwood.squarespace.com/"
+  },
+  {
+    "id": "r_112",
+    "name": "Chappaqua Library",
+    "category": "civic",
+    "cluster": "chappaqua_downtown",
+    "address": "",
+    "owner": "",
+    "website": "https://www.chappaqualibrary.org/"
+  },
+  {
+    "id": "r_113",
+    "name": "First Congregational Church",
+    "category": "civic",
+    "cluster": "chappaqua_downtown",
+    "address": "210 Orchard Ridge Road, Chappaqua, NY 10514",
+    "owner": "",
+    "website": "https://fcc-chappaqua.org/"
+  },
+  {
+    "id": "r_114",
+    "name": "New Castle Historical Society",
+    "category": "civic",
+    "cluster": "chappaqua_downtown",
+    "address": "100 King Street, Chappaqua NY  10514",
+    "owner": "",
+    "website": "https://newcastlehs.org/"
+  },
+  {
+    "id": "r_115",
+    "name": "Town of New Castle (Village Hall, Rec Field, Community Center)",
+    "category": "civic",
+    "cluster": "",
+    "address": "",
+    "owner": "",
+    "website": "https://www.mynewcastleny.gov/"
+  },
+  {
+    "id": "r_116",
+    "name": "Willowbrook Swim and Tennis Club",
+    "category": "civic",
+    "cluster": "",
+    "address": "",
+    "owner": ""
+  },
+  {
+    "id": "r_117",
+    "name": "Bagel Emporium",
+    "category": "food",
+    "cluster": "chappaqua_downtown",
+    "address": "",
+    "owner": "",
+    "website": "https://bagelemporium.com/"
+  },
+  {
+    "id": "r_118",
+    "name": "Leah Weinberg Design",
+    "category": "food",
+    "cluster": "",
+    "address": "",
+    "owner": "",
+    "website": "https://www.leahweinbergdesign.com/"
+  },
+  {
+    "id": "r_119",
+    "name": "Sip Society",
+    "category": "food",
+    "cluster": "",
+    "address": "",
+    "owner": "",
+    "website": "https://sipssocietyevents.com"
+  },
+  {
+    "id": "r_120",
+    "name": "Kiwi Country Day Camp",
+    "category": "education",
+    "cluster": "",
+    "address": "825 Union Valley Road, Carmel, NY 10512",
+    "owner": "",
+    "website": "https://kiwicountrydaycamp.com/"
+  },
+  {
+    "id": "r_121",
+    "name": "Penny Lane Dance",
+    "category": "education",
+    "cluster": "chappaqua_downtown",
+    "address": "",
+    "owner": ""
+  },
+  {
+    "id": "r_122",
+    "name": "Summer Trails Day Camp",
+    "category": "education",
+    "cluster": "",
+    "address": "",
+    "owner": "",
+    "website": "https://summertrailsdaycamp.com/"
+  },
+  {
+    "id": "r_123",
+    "name": "A Renewed You",
+    "category": "wellness",
+    "cluster": "chappaqua_downtown",
+    "address": "75 South Greeley Ave, Unit 203, Chappaqua NY 10514",
+    "owner": "",
+    "website": "https://arenewedyouny.com/"
+  },
+  {
+    "id": "r_124",
+    "name": "Alex's Fitness",
+    "category": "wellness",
+    "cluster": "",
+    "address": "16 S Bedford Rd",
+    "owner": "",
+    "website": "https://www.alexsfitnesschappaqua.com/"
+  },
+  {
+    "id": "r_125",
+    "name": "Dr Mohini Rawat PT PC",
+    "category": "wellness",
+    "cluster": "",
+    "address": "175 King St, Chappaqua",
+    "owner": "",
+    "website": "https://mohinirawatptpc.com/"
+  },
+  {
+    "id": "r_126",
+    "name": "Northern Westchester Hospital",
+    "category": "wellness",
+    "cluster": "",
+    "address": "",
+    "owner": "",
+    "website": "https://www.northwell.edu/northern-westchester-hospital"
+  },
+  {
+    "id": "r_127",
+    "name": "Susan Weinberg CSMC",
+    "category": "wellness",
+    "cluster": "",
+    "address": "",
+    "owner": ""
+  },
+  {
+    "id": "r_128",
+    "name": "Terra Psychotherapy",
+    "category": "wellness",
+    "cluster": "",
+    "address": "",
+    "owner": "",
+    "website": "https://terrapsychotherapy.com/"
+  },
+  {
+    "id": "r_129",
+    "name": "Thrive Acupuncture NY",
+    "category": "wellness",
+    "cluster": "",
+    "address": "",
+    "owner": "",
+    "website": "https://thriveacupunctureny.com/"
+  },
+  {
+    "id": "r_130",
+    "name": "Thrive Wellness and Aesthetics",
+    "category": "wellness",
+    "cluster": "",
+    "address": "",
+    "owner": "",
+    "website": "https://thrivewellnow.com/"
+  },
+  {
+    "id": "r_131",
+    "name": "Advanced Can Cleaners",
+    "category": "home",
+    "cluster": "",
+    "address": "",
+    "owner": "",
+    "website": "https://advancedcancleaners.com"
+  },
+  {
+    "id": "r_132",
+    "name": "Andrew Simpson Architect",
+    "category": "home",
+    "cluster": "",
+    "address": "",
+    "owner": "",
+    "website": "https://www.andrewsimpsonarchitect.com/"
+  },
+  {
+    "id": "r_133",
+    "name": "Bespoke Cabinetry and Design",
+    "category": "home",
+    "cluster": "",
+    "address": "6 Shepards Way, New Fairfield, CT 06812",
+    "owner": "",
+    "website": "https://bespokecabinetrydesign.com/"
+  },
+  {
+    "id": "r_134",
+    "name": "Bradsell Contracting",
+    "category": "home",
+    "cluster": "",
+    "address": "2 Hollyhock Lane, Bedford, NY  10506",
+    "owner": "",
+    "website": "https://bradsellpc.com/"
+  },
+  {
+    "id": "r_135",
+    "name": "Coco Kanakis Design",
+    "category": "home",
+    "cluster": "chappaqua_downtown",
+    "address": "",
+    "owner": "",
+    "website": "https://cocokanakisdesign.com/"
+  },
+  {
+    "id": "r_136",
+    "name": "Pets A Go Go",
+    "category": "service",
+    "cluster": "",
+    "address": "",
+    "owner": "",
+    "website": "https://petsagogo.com/"
+  },
+  {
+    "id": "r_137",
+    "name": "Doublevision Photographers",
+    "category": "service",
+    "cluster": "",
+    "address": "",
+    "owner": "",
+    "website": "https://doublevisionphotographers.com"
+  },
+  {
+    "id": "r_138",
+    "name": "Event of a Lifetime Inc",
+    "category": "service",
+    "cluster": "",
+    "address": "",
+    "owner": "",
+    "website": "https://theeventofalifetime.com/"
+  },
+  {
+    "id": "r_139",
+    "name": "Financial Asset Management Corp",
+    "category": "service",
+    "cluster": "",
+    "address": "",
+    "owner": "",
+    "website": "https://famcorporation.com/"
+  },
+  {
+    "id": "r_140",
+    "name": "Law Offices of Helaine Brick-Cabot",
+    "category": "service",
+    "cluster": "",
+    "address": "",
+    "owner": "",
+    "website": "https://brickcabotlaw.com/"
+  },
+  {
+    "id": "r_141",
+    "name": "Shelley CPA, PLLC",
+    "category": "service",
+    "cluster": "",
+    "address": "",
+    "owner": "",
+    "website": "https://shelleycpa.com/"
+  },
+  {
+    "id": "r_142",
+    "name": "Sprinkle Baubles Events",
+    "category": "service",
+    "cluster": "",
+    "address": "3 Southview Road",
+    "owner": "",
+    "website": "https://sprinkledbaublesevents.com/"
+  },
+  {
+    "id": "r_143",
+    "name": "Stroll Chappaqua",
+    "category": "service",
+    "cluster": "",
+    "address": "",
+    "owner": "",
+    "website": "https://strollchappaqua.com/"
+  },
+  {
+    "id": "r_144",
+    "name": "Zize Franchise / SYNC Local Ads",
+    "category": "service",
+    "cluster": "",
+    "address": "",
+    "owner": "",
+    "website": "https://synclocalads.com/"
+  },
+  {
+    "id": "r_145",
+    "name": "Butter and Bow",
+    "category": "specialty",
+    "cluster": "",
+    "address": "",
+    "owner": "",
+    "website": "https://www.butterandbow.com/"
+  },
+  {
+    "id": "r_146",
+    "name": "Beyond Beautiful By Melissa",
+    "category": "wellness",
+    "cluster": "chappaqua_downtown",
+    "address": "22 S. Greeley Ave., Chappaqua, NY 10514",
+    "owner": "",
+    "website": "https://www.beyondbeautifulbymelissa.com/"
+  },
+  {
+    "id": "r_147",
+    "name": "Hair Room C",
+    "category": "wellness",
+    "cluster": "",
+    "address": "",
+    "owner": ""
+  },
+  {
+    "id": "r_148",
+    "name": "Skin Confident Spa",
+    "category": "wellness",
+    "cluster": "chappaqua_downtown",
+    "address": "22 S Greeley Ave, Chappaqua, NY 10514",
+    "owner": "",
+    "website": "https://skinconfidentspa.com/"
   }
 ]
