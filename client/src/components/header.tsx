@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ThemeToggle } from "./theme-toggle";
 import heroImage from "@assets/chappaqua_station_hero.jpg";
 
-type TabKey = "events" | "specials" | "retailers";
+type TabKey = "events" | "specials" | "retailers" | "chamber";
 
 interface HeaderProps {
   activeTab?: TabKey;
@@ -34,6 +34,7 @@ export function Header({ activeTab = "events", onTabChange, onToday }: HeaderPro
               <button onClick={() => selectTab("events")} className="pulse-nav-link" data-testid="link-nav-events">Events</button>
               <button onClick={() => selectTab("specials")} className="pulse-nav-link" data-testid="link-nav-dining">Dining &amp; Specials</button>
               <button onClick={() => selectTab("retailers")} className="pulse-nav-link" data-testid="link-nav-retailers">Retailers</button>
+              <button onClick={() => selectTab("chamber")} className="pulse-nav-link" data-testid="link-nav-chamber">Chamber</button>
               <a href="#get-involved" className="pulse-nav-link" data-testid="link-nav-get-involved">Get involved</a>
               <a href="#community-updates" onClick={openCommunity} className="pulse-nav-link" data-testid="link-nav-community">Community updates</a>
               <a href="mailto:hello@chappaquadaily.com?subject=Submit%20an%20Event" className="pulse-nav-link">Submit event</a>
@@ -50,7 +51,7 @@ export function Header({ activeTab = "events", onTabChange, onToday }: HeaderPro
           {menuOpen && <nav className="grid border-t border-black/10 py-3 xl:hidden" aria-label="Mobile navigation">
             <a href="#get-involved" onClick={() => setMenuOpen(false)} className="pulse-mobile-link">Get involved</a>
             <a href="#community-updates" onClick={openCommunity} className="pulse-mobile-link">Community updates</a>
-            <button onClick={() => selectTab("events")} className="pulse-mobile-link">Events</button><button onClick={() => selectTab("specials")} className="pulse-mobile-link">Dining &amp; Specials</button><button onClick={() => selectTab("retailers")} className="pulse-mobile-link">Retailers</button><a href="mailto:hello@chappaquadaily.com?subject=Submit%20an%20Event" className="pulse-mobile-link">Submit event</a>
+            <button onClick={() => selectTab("events")} className="pulse-mobile-link">Events</button><button onClick={() => selectTab("specials")} className="pulse-mobile-link">Dining &amp; Specials</button><button onClick={() => selectTab("retailers")} className="pulse-mobile-link">Retailers</button><button onClick={() => selectTab("chamber")} className="pulse-mobile-link" data-testid="link-mobile-chamber">Chamber</button><a href="mailto:hello@chappaquadaily.com?subject=Submit%20an%20Event" className="pulse-mobile-link">Submit event</a>
           </nav>}
         </div>
       </header>

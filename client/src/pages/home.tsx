@@ -13,6 +13,7 @@ import { Footer } from "@/components/footer";
 import { GetInvolved } from "@/components/get-involved";
 import { CommunityUpdates } from "@/components/community-updates";
 import { RetailersSection } from "@/components/retailers-section";
+import { ChamberSection } from "@/components/chamber-section";
 import { RestaurantCard } from "@/components/restaurant-card";
 import { SpecialCard } from "@/components/special-card";
 import { SpecialsFilter } from "@/components/specials-filter";
@@ -42,12 +43,12 @@ interface SpecialsResponse {
   lastUpdated: string;
 }
 
-type TabType = "events" | "specials" | "retailers";
+type TabType = "events" | "specials" | "retailers" | "chamber";
 
 function initialTabFromUrl(): TabType {
   if (typeof window === "undefined") return "events";
   const t = new URLSearchParams(window.location.search).get("tab");
-  return t === "specials" || t === "retailers" ? t : "events";
+  return t === "specials" || t === "retailers" || t === "chamber" ? t : "events";
 }
 
 type EventsView = "week" | "month";
@@ -327,6 +328,7 @@ export default function Home() {
           )}
 
           {activeTab === "retailers" && <RetailersSection />}
+          {activeTab === "chamber" && <ChamberSection onViewMembers={() => handleTabChange("retailers")} />}
           {activeTab === "events" && <CommunityUpdates />}
 
           {activeTab === "specials" && (
