@@ -866,16 +866,6 @@ export function getRealCurrentEvents(): ScrapedEvent[] {
       sourceUrl: "https://quakerhilltavern.net/",
     },
     {
-      title: "Tapas Tuesday at Ibiza Kitchen",
-      description: "All tapas plates 20% off. Try the patatas bravas, gambas al ajillo, and chorizo a la sidra with a pitcher of house sangria.",
-      date: day(9, 17, 0),
-      time: "5:00 PM – 9:00 PM",
-      location: "Ibiza Kitchen, 76 King Street",
-      category: "community" as EventCategory,
-      source: "Ibiza Kitchen",
-      sourceUrl: "https://www.ibiza-kitchenny.com/",
-    },
-    {
       title: "Wing Wednesday at Quaker Hill Tavern",
       description: "Half-price wings all day — Buffalo, BBQ, Garlic Parmesan, or Honey Sriracha. Family-friendly and a downtown staple.",
       date: day(10, 11, 30),

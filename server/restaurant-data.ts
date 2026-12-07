@@ -26,17 +26,6 @@ export function getChappaquaRestaurants(): InsertRestaurant[] {
       imageUrl: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80",
     },
     {
-      name: "Ibiza Kitchen",
-      cuisine: "spanish",
-      description: "Authentic Spanish tapas and paella in a warm, inviting atmosphere. Extensive selection of Spanish wines and traditional dishes from the Iberian coast.",
-      address: "76 King Street, Chappaqua, NY",
-      phone: "(914) 238-7220",
-      website: "https://www.ibiza-kitchenny.com/",
-      priceRange: "$$$",
-      hours: "Tue-Thu 5-9:30pm, Fri-Sat 5-10pm, Sun 5-9pm",
-      imageUrl: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80",
-    },
-    {
       name: "Quaker Hill Tavern",
       cuisine: "american",
       description: "Family-friendly neighborhood tavern serving classic American comfort food. A local favorite for casual dining with a welcoming atmosphere.",
@@ -78,16 +67,6 @@ export function getChappaquaRestaurants(): InsertRestaurant[] {
       priceRange: "$$$$",
       hours: "Wed-Sun 5-10pm",
       imageUrl: "https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80",
-    },
-    {
-      name: "Chappaqua Deli & Cafe",
-      cuisine: "cafe",
-      description: "Local favorite for breakfast sandwiches, fresh deli options, and quick lunch. Great coffee and friendly service.",
-      address: "50 South Greeley Avenue, Chappaqua, NY",
-      phone: "(914) 238-3232",
-      priceRange: "$",
-      hours: "Mon-Sat 6am-4pm, Sun 7am-3pm",
-      imageUrl: "https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=600&q=80",
     },
   ];
 }
@@ -142,30 +121,6 @@ export function getRestaurantSpecials(restaurantIds: Map<string, string>): Inser
         type: "weekly",
         price: "$125 per person",
         daysAvailable: "First Thursday of each month",
-        isActive: true,
-      }
-    );
-  }
-  
-  const ibizaId = restaurantIds.get("Ibiza Kitchen");
-  if (ibizaId) {
-    specials.push(
-      {
-        restaurantId: ibizaId,
-        title: "Tapas Tuesday",
-        description: "All tapas plates 20% off. Perfect for sharing! Try our patatas bravas, gambas al ajillo, and chorizo a la sidra.",
-        type: "weekly",
-        price: "20% off tapas",
-        daysAvailable: "Tuesdays 5-9pm",
-        isActive: true,
-      },
-      {
-        restaurantId: ibizaId,
-        title: "Happy Hour Sangria",
-        description: "House-made red or white sangria by the pitcher. Served with complimentary olives and marcona almonds.",
-        type: "happy-hour",
-        price: "$25 pitcher",
-        daysAvailable: "Tue-Fri 5-6:30pm",
         isActive: true,
       }
     );
@@ -264,21 +219,6 @@ export function getRestaurantSpecials(restaurantIds: Map<string, string>): Inser
         price: "$175 per person",
         validFrom: addDays(weekStart, 21),
         validTo: addDays(weekStart, 24),
-        isActive: true,
-      }
-    );
-  }
-  
-  const deliId = restaurantIds.get("Chappaqua Deli & Cafe");
-  if (deliId) {
-    specials.push(
-      {
-        restaurantId: deliId,
-        title: "Early Bird Coffee Special",
-        description: "Large coffee and breakfast sandwich combo. Start your day right with our fresh-baked rolls.",
-        type: "weekly",
-        price: "$6.99",
-        daysAvailable: "Mon-Fri 6-8am",
         isActive: true,
       }
     );
