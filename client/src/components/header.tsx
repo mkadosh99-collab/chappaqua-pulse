@@ -5,6 +5,13 @@ import heroImage from "@assets/chappaqua_station_hero.jpg";
 
 type TabKey = "events" | "specials" | "retailers" | "chamber";
 
+const SECTION_TABS: { key: TabKey; label: string }[] = [
+  { key: "events", label: "Events" },
+  { key: "specials", label: "Dining & Specials" },
+  { key: "retailers", label: "Retailers" },
+  { key: "chamber", label: "Chamber" },
+];
+
 interface HeaderProps {
   activeTab?: TabKey;
   onTabChange?: (tab: TabKey) => void;
@@ -31,10 +38,6 @@ export function Header({ activeTab = "events", onTabChange, onToday }: HeaderPro
           <div className="flex min-h-[78px] items-center justify-between gap-5">
             <a href="/" className="font-editorial text-[19px] font-medium tracking-[-.055em] text-[#ed7e32]" data-testid="text-app-title">Chappaqua Pulse</a>
             <nav className="hidden items-center gap-4 xl:flex" aria-label="Primary navigation">
-              <button onClick={() => selectTab("events")} className="pulse-nav-link" data-testid="link-nav-events">Events</button>
-              <button onClick={() => selectTab("specials")} className="pulse-nav-link" data-testid="link-nav-dining">Dining &amp; Specials</button>
-              <button onClick={() => selectTab("retailers")} className="pulse-nav-link" data-testid="link-nav-retailers">Retailers</button>
-              <button onClick={() => selectTab("chamber")} className="pulse-nav-link" data-testid="link-nav-chamber">Chamber</button>
               <a href="#get-involved" className="pulse-nav-link" data-testid="link-nav-get-involved">Get involved</a>
               <a href="#community-updates" onClick={openCommunity} className="pulse-nav-link" data-testid="link-nav-community">Community updates</a>
               <a href="mailto:hello@chappaquadaily.com?subject=Submit%20an%20Event" className="pulse-nav-link">Submit event</a>
@@ -48,6 +51,27 @@ export function Header({ activeTab = "events", onTabChange, onToday }: HeaderPro
               <button type="button" onClick={() => setMenuOpen(!menuOpen)} className="grid h-9 w-9 place-items-center xl:hidden" aria-expanded={menuOpen} aria-label="Toggle navigation">{menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
             </div>
           </div>
+          <nav className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-3 md:-mx-10 md:px-10" aria-label="Sections" data-testid="nav-section-tabs">
+            {SECTION_TABS.map(({ key, label }) => {
+              const isActive = activeTab === key;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => selectTab(key)}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`shrink-0 rounded-full border px-4 py-2 text-[14px] font-semibold transition-colors md:px-5 md:text-[15px] ${
+                    isActive
+                      ? "border-black bg-black text-white"
+                      : "border-[#ed7e32]/50 bg-white text-[#ed7e32] hover:border-[#ed7e32] hover:bg-[#ed7e32]/10"
+                  }`}
+                  data-testid={`tab-section-${key}`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </nav>
           {menuOpen && <nav className="grid border-t border-black/10 py-3 xl:hidden" aria-label="Mobile navigation">
             <a href="#get-involved" onClick={() => setMenuOpen(false)} className="pulse-mobile-link">Get involved</a>
             <a href="#community-updates" onClick={openCommunity} className="pulse-mobile-link">Community updates</a>
