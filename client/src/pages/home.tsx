@@ -55,6 +55,7 @@ type EventsView = "week" | "month";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<TabType>(initialTabFromUrl);
+  const [retailerQuery, setRetailerQuery] = useState("");
   const [eventsView, setEventsView] = useState<EventsView>("week");
   const [selectedCategory, setSelectedCategory] = useState<EventCategory | null>(null);
   const [selectedSpecialType, setSelectedSpecialType] = useState<SpecialType | null>(null);
@@ -216,7 +217,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-       <Header activeTab={activeTab} onTabChange={handleTabChange} onToday={handleToday} />
+       <Header activeTab={activeTab} onTabChange={handleTabChange} onToday={handleToday} onSearch={(q) => { setRetailerQuery(q); handleTabChange("retailers"); }} />
 
       <main className="flex-1">
         <div className="max-w-7xl mx-auto px-5 md:px-8 pt-8 md:pt-10">
@@ -327,7 +328,7 @@ export default function Home() {
             </section>
           )}
 
-          {activeTab === "retailers" && <RetailersSection />}
+          {activeTab === "retailers" && <RetailersSection query={retailerQuery} onQueryChange={setRetailerQuery} />}
           {activeTab === "chamber" && <ChamberSection onViewMembers={() => handleTabChange("retailers")} />}
           {activeTab === "events" && <CommunityUpdates />}
 

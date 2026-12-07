@@ -16,10 +16,12 @@ interface HeaderProps {
   activeTab?: TabKey;
   onTabChange?: (tab: TabKey) => void;
   onToday?: () => void;
+  onSearch?: (query: string) => void;
 }
 
-export function Header({ activeTab = "events", onTabChange, onToday }: HeaderProps) {
+export function Header({ activeTab = "events", onTabChange, onToday, onSearch }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [searchText, setSearchText] = useState("");
   const selectTab = (tab: TabKey) => {
     onTabChange?.(tab);
     setMenuOpen(false);
@@ -43,10 +45,20 @@ export function Header({ activeTab = "events", onTabChange, onToday }: HeaderPro
               <a href="mailto:hello@chappaquadaily.com?subject=Submit%20an%20Event" className="pulse-nav-link">Submit event</a>
             </nav>
             <div className="flex items-center gap-2">
-              <label className="hidden sm:block relative">
+              <form
+                role="search"
+                className="hidden sm:block relative"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  const q = searchText.trim();
+                  if (!q) return;
+                  onSearch?.(q);
+                  setMenuOpen(false);
+                }}
+              >
                 <Search className="pointer-events-none absolute left-4 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-black/55" />
-                <input type="search" placeholder="Search this page" onFocus={(event) => event.currentTarget.placeholder = "Use Cmd/Ctrl + F"} className="h-10 w-[154px] rounded-full border border-[#ed7e32]/40 bg-transparent pl-9 pr-3 text-[11px] outline-none transition focus:w-[185px] focus:border-[#ed7e32]" data-testid="input-global-search" />
-              </label>
+                <input type="search" value={searchText} onChange={(event) => setSearchText(event.target.value)} placeholder="Search businesses" aria-label="Search businesses" className="h-10 w-[170px] rounded-full border border-[#ed7e32]/40 bg-transparent pl-9 pr-3 text-[12px] outline-none transition focus:w-[210px] focus:border-[#ed7e32]" data-testid="input-global-search" />
+              </form>
               <ThemeToggle />
               <button type="button" onClick={() => setMenuOpen(!menuOpen)} className="grid h-9 w-9 place-items-center xl:hidden" aria-expanded={menuOpen} aria-label="Toggle navigation">{menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
             </div>

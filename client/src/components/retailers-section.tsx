@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ExternalLink, MapPin, Store, UtensilsCrossed, Shirt, Sparkles, Home, Wrench, Building2 } from "lucide-react";
+import { ExternalLink, MapPin, Search, X, Store, UtensilsCrossed, Shirt, Sparkles, Home, Wrench, Building2 } from "lucide-react";
 import type { DirectoryBusiness } from "@shared/schema";
 import { SubmitBusinessDialog } from "./submit-business-dialog";
 
@@ -32,12 +32,40 @@ function searchUrlFor(name: string) {
   return `https://www.google.com/search?q=${encodeURIComponent(`${name} Chappaqua NY`)}`;
 }
 
+function normalize(text: string) {
+  return text
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[‘’'.,\-–—/()]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function matchesQuery(r: Retailer, query: string) {
+  const q = normalize(query);
+  if (!q) return true;
+  const haystack = normalize(
+    [r.name, r.description, r.address, CATEGORY_META[r.category]?.label, CLUSTER_LABELS[r.cluster]]
+      .filter(Boolean)
+      .join(" "),
+  );
+  return q.split(" ").every((word) => haystack.includes(word));
+}
+
 function mapsUrlFor(address: string) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 }
 
-export function RetailersSection() {
+interface RetailersSectionProps {
+  query?: string;
+  onQueryChange?: (query: string) => void;
+}
+
+export function RetailersSection({ query: controlledQuery, onQueryChange }: RetailersSectionProps = {}) {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const [localQuery, setLocalQuery] = useState("");
+  const query = controlledQuery ?? localQuery;
+  const setQuery = onQueryChange ?? setLocalQuery;
 
   useEffect(() => {
     const el = document.getElementById("retailers");
@@ -48,7 +76,11 @@ export function RetailersSection() {
     queryKey: ["/api/businesses"],
   });
 
-  const retailers = data?.businesses ?? [];
+  const allRetailers = data?.businesses ?? [];
+  const retailers = useMemo(
+    () => allRetailers.filter((r) => matchesQuery(r, query)),
+    [allRetailers, query],
+  );
 
   const grouped = useMemo(() => {
     const map: Record<string, Retailer[]> = {};
@@ -80,6 +112,36 @@ export function RetailersSection() {
       {isLoading && (
         <p className="text-muted-foreground" data-testid="text-retailers-loading">
           Loading businesses…
+        </p>
+      )}
+
+      <label className="relative mb-4 block" data-testid="label-retailer-search">
+        <span className="sr-only">Search businesses</span>
+        <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+        <input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search businesses by name, type, or street"
+          className="h-12 w-full rounded-full border border-[#ed7e32]/50 bg-card pl-11 pr-11 text-[15px] text-foreground outline-none transition focus:border-[#ed7e32] focus:ring-2 focus:ring-[#ed7e32]/20"
+          data-testid="input-retailer-search"
+        />
+        {query && (
+          <button
+            type="button"
+            onClick={() => setQuery("")}
+            className="absolute right-3 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:bg-muted"
+            aria-label="Clear search"
+            data-testid="button-retailer-search-clear"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        )}
+      </label>
+
+      {!isLoading && query && retailers.length === 0 && (
+        <p className="mb-6 text-muted-foreground" data-testid="text-retailer-search-empty">
+          No businesses match &ldquo;{query}&rdquo;. Try a shorter word, or clear the search.
         </p>
       )}
 
