@@ -51,7 +51,7 @@ export function Header({ activeTab = "events", onTabChange, onToday }: HeaderPro
               <button type="button" onClick={() => setMenuOpen(!menuOpen)} className="grid h-9 w-9 place-items-center xl:hidden" aria-expanded={menuOpen} aria-label="Toggle navigation">{menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
             </div>
           </div>
-          <nav className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-3 md:-mx-10 md:px-10" aria-label="Sections" data-testid="nav-section-tabs">
+          <nav className="grid grid-cols-2 gap-2 pb-3 sm:flex sm:flex-wrap" aria-label="Sections" data-testid="nav-section-tabs">
             {SECTION_TABS.map(({ key, label }) => {
               const isActive = activeTab === key;
               return (
@@ -60,7 +60,7 @@ export function Header({ activeTab = "events", onTabChange, onToday }: HeaderPro
                   type="button"
                   onClick={() => selectTab(key)}
                   aria-current={isActive ? "page" : undefined}
-                  className={`shrink-0 rounded-full border px-4 py-2 text-[14px] font-semibold transition-colors md:px-5 md:text-[15px] ${
+                  className={`rounded-full border px-4 py-2 text-[14px] font-semibold transition-colors md:px-5 md:text-[15px] ${
                     isActive
                       ? "border-black bg-black text-white"
                       : "border-[#ed7e32]/50 bg-white text-[#ed7e32] hover:border-[#ed7e32] hover:bg-[#ed7e32]/10"
