@@ -172,7 +172,8 @@
     "category": "apparel",
     "cluster": "chappaqua_downtown",
     "address": "66 King Street, Chappaqua NY  10514",
-    "owner": "Phyllis Jacobson"
+    "owner": "Phyllis Jacobson",
+    "website": "https://bagshop.com"
   },
   {
     "id": "r_016",
@@ -258,7 +259,8 @@
     "category": "specialty",
     "cluster": "chappaqua_downtown",
     "address": "1 South Greeley Ave, Chappaqua NY  10514",
-    "owner": ""
+    "owner": "",
+    "website": "https://greatstuff-online.com"
   },
   {
     "id": "r_026",
