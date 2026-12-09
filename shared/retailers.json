@@ -181,7 +181,8 @@
     "category": "apparel",
     "cluster": "chappaqua_downtown",
     "address": "18 S Greeley Ave, Chappaqua NY  10514",
-    "owner": "Barbara Lerman"
+    "owner": "Barbara Lerman",
+    "website": "https://royal-ny.com"
   },
   {
     "id": "r_017",
@@ -646,7 +647,8 @@
     "category": "wellness",
     "cluster": "quaker_hill_center",
     "address": "400 King Street, Chappaqua NY  10514",
-    "owner": ""
+    "owner": "",
+    "website": "https://auraboutiquesalon.com"
   },
   {
     "id": "r_072",
@@ -1075,7 +1077,8 @@
     "category": "education",
     "cluster": "chappaqua_downtown",
     "address": "",
-    "owner": ""
+    "owner": "",
+    "website": "https://pennylanedance.com"
   },
   {
     "id": "r_122",
