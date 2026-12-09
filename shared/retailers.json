@@ -602,7 +602,8 @@
     "category": "food",
     "cluster": "quaker_hill_center",
     "address": "382 King Street, Chappaqua NY  10514",
-    "owner": "Christa (wife of late Richard)"
+    "owner": "Christa (wife of late Richard)",
+    "website": "https://langeslittlestore.com"
   },
   {
     "id": "r_067",
@@ -788,7 +789,8 @@
     "category": "food",
     "cluster": "chappaqua_outlier",
     "address": "61 N Bedford Road, Chappaqua NY 10514",
-    "owner": ""
+    "owner": "",
+    "website": "https://quakerhilltavern.net"
   },
   {
     "id": "r_089",
@@ -848,7 +850,8 @@
     "category": "specialty",
     "cluster": "millwood",
     "address": "230 Saw Mill River Road, Millwood NY  10546",
-    "owner": "Mark"
+    "owner": "Mark",
+    "website": "https://doddswineandspirits.com/"
   },
   {
     "id": "r_096",
@@ -1025,7 +1028,8 @@
     "category": "civic",
     "cluster": "",
     "address": "",
-    "owner": ""
+    "owner": "",
+    "website": "https://willowbrookswimtennis.com"
   },
   {
     "id": "r_117",
